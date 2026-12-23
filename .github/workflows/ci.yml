@@ -10,4 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build
-        run: echo 'Building in GitHub Actions...'
+        run: echo 'Building in GitHub Actions....'
