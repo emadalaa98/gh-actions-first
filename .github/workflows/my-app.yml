@@ -3,20 +3,20 @@ name: my-app
   workflow_dispatch: {}
 jobs:
   build:
-    runs-on: linux-docker
+    runs-on: ubuntu-latest
     steps:
       - name: compile
         run: 'echo "Executing plugin: maven-build@1.0.0 with inputs {goals=package}"'
       - name: unit-tests
         run: 'echo "Executing plugin: pytest@1.0.0"'
   lint:
-    runs-on: linux-docker
+    runs-on: ubuntu-latest
     steps:
       - name: lint
         run: 'echo "Executing plugin: lint@1.0.0"'
   release:
     needs: [build, lint]
-    runs-on: linux-docker
+    runs-on: ubuntu-latest
     steps:
       - name: package
         run: 'echo "Executing plugin: maven-build@1.0.0"'
