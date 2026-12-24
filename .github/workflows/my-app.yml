@@ -1,0 +1,29 @@
+name: my-app
+'on':
+  workflow_dispatch: {}
+jobs:
+  build:
+    runs-on: linux-docker
+    steps:
+      - id: compile
+        uses: maven-build@1.0.0
+        with:
+          goals: package
+      - id: unit-tests
+        uses: pytest@1.0.0
+  lint:
+    runs-on: linux-docker
+    steps:
+      - id: lint
+        uses: lint@1.0.0
+  release:
+    needs: [build, lint]
+    runs-on: linux-docker
+    steps:
+      - id: package
+        uses: maven-build@1.0.0
+      - id: publish
+        uses: artifactory-upload@1.2.0
+        with:
+          repo: libs-release
+          file: target/app.jar
